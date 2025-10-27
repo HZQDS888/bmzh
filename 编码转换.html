@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>密码转换工具：技术支持QQVX:113575320</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            max-width: 800px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+            background-color: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+        .controls {
+            margin-bottom: 1.5rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+        button {
+            padding: 0.8rem 1.2rem;
+            border: none;
+            border-radius: 5px;
+            background: #4285f4;
+            color: white;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        button:hover {
+            background: #3367d6;
+        }
+        .input-area, .output-area {
+            margin-bottom: 1rem;
+        }
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #555;
+            font-weight: bold;
+        }
+        textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            min-height: 120px;
+            font-family: inherit;
+            resize: vertical;
+        }
+        .output-area textarea {
+            background-color: #f9f9f9;
+        }
+        .info {
+            color: #666;
+            font-size: 0.9rem;
+            text-align: center;
+            margin-top: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>密码转换工具：技术支持QQVX:113575320</h1>
+        
+        <div class="controls">
+            <button onclick="convert('urlEncode')">URL编码</button>
+            <button onclick="convert('urlDecode')">URL解码</button>
+            <button onclick="convert('base64Encode')">Base64编码</button>
+            <button onclick="convert('base64Decode')">Base64解码</button>
+            <button onclick="clearAll()">清空</button>
+        </div>
+        
+        <div class="input-area">
+            <label for="input">输入字符串：</label>
+            <textarea id="input" placeholder="请输入需要转换的密码或字符串..."></textarea>
+        </div>
+        
+        <div class="output-area">
+            <label for="output">转换结果：</label>
+            <textarea id="output" readonly placeholder="转换结果将显示在这里..."></textarea>
+        </div>
+        
+        <div class="info">
+            提示：支持处理包含特殊字符的密码（如URL编码中的%2A等），本地运行无数据上传
+        </div>
+    </div>
+
+    <script>
+        // 获取输入输出框元素
+        const inputEl = document.getElementById('input');
+        const outputEl = document.getElementById('output');
+
+        // 转换核心函数
+        function convert(type) {
+            const input = inputEl.value.trim();
+            if (!input) {
+                alert('请输入需要转换的字符串');
+                return;
+            }
+
+            let result = '';
+            try {
+                switch(type) {
+                    case 'urlEncode':
+                        result = encodeURIComponent(input);
+                        break;
+                    case 'urlDecode':
+                        result = decodeURIComponent(input);
+                        break;
+                    case 'base64Encode':
+                        result = btoa(unescape(encodeURIComponent(input)));
+                        break;
+                    case 'base64Decode':
+                        result = decodeURIComponent(escape(atob(input)));
+                        break;
+                }
+                outputEl.value = result;
+            } catch (e) {
+                outputEl.value = `转换失败：${e.message}`;
+            }
+        }
+
+        // 清空输入输出
+        function clearAll() {
+            inputEl.value = '';
+            outputEl.value = '';
+            inputEl.focus();
+        }
+
+        // 初始聚焦输入框
+        inputEl.focus();
+    </script>
+</body>
+</html>
